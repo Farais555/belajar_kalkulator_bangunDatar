@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Kalkulator Bangun Datar</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+    .form-rumus {
+      display: none; /* untuk menyembunyikan form */
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Kalkulator Bangun Datar</h1>
+
+  <!-- Dropdown untuk memilih rumus -->
+
+<label for="pilihan">Pilih rumus:</label> 
+<select id="pilihan"> 
+  <option value="">-- Pilih --</option> 
+  <option value="persegiPanjang">Persegi Panjang</option> 
+  <option value="bujurSangkar">Bujur Sangkar</option> 
+  <option value="segitiga">Segitiga</option> 
+</select>
+
+<!-- Form Persegi Panjang -->
+
+  <div id="formPersegiPanjang" class="form-rumus">
+    <h3>Persegi Panjang</h3>
+    Panjang: <input id="panjang" type="number"><br>
+    Lebar: <input id="lebar" type="number"><br>
+    <button onclick="hitungPersegiPanjang()">Hitung</button>
+    <p>Hasil: <span id="hasilPP"></span></p>
+  </div>
+
+<!-- Form Bujur Sangkar -->
+
+  <div id="formBujurSangkar" class="form-rumus">
+    <h3>Bujur Sangkar</h3>
+    Sisi: <input id="sisi" type="number"><br>
+    <button onclick="hitungBujurSangkar()">Hitung</button>
+    <p>Hasil: <span id="hasilBS"></span></p>
+  </div>
+
+<!-- Form Segitiga -->
+
+  <div id="formSegitiga" class="form-rumus">
+    <h3>Segitiga</h3>
+    Alas: <input id="alas" type="number"><br>
+    Tinggi: <input id="tinggi" type="number"><br>
+    <button onclick="hitungSegitiga()">Hitung</button>
+    <p>Hasil: <span id="hasilSG"></span></p>
+  </div>
+
+  <script>
+// Mengganti pilihan dropdown
+    document.getElementById("pilihan").addEventListener("change", function() {
+// Sembunyikan semua form dulu
+      document.getElementById("formPersegiPanjang").style.display = "none";
+      document.getElementById("formBujurSangkar").style.display = "none";
+      document.getElementById("formSegitiga").style.display = "none";
+
+// Tampilkan form sesuai pilihan
+      const pilihan = this.value;
+      if (pilihan === "persegiPanjang") {
+        document.getElementById("formPersegiPanjang").style.display = "block";
+      } else if (pilihan === "bujurSangkar") {
+        document.getElementById("formBujurSangkar").style.display = "block";
+      } else if (pilihan === "segitiga") {
+        document.getElementById("formSegitiga").style.display = "block";
+      }
+    });
+
+// Fungsi menghitung luas persegi panjang: panjang × lebar
+    function hitungPersegiPanjang() {
+      const p = document.getElementById("panjang").value;
+      const l = document.getElementById("lebar").value;
+      document.getElementById("hasilPP").textContent = p * l;
+    }
+
+// Fungsi menghitung luas bujur sangkar: sisi × sisi
+    function hitungBujurSangkar() {
+      const s = document.getElementById("sisi").value;
+      document.getElementById("hasilBS").textContent = s * s;
+    }
+
+// Fungsi menghitung luas segitiga: 1/2 × alas × tinggi
+    function hitungSegitiga() {
+      const a = document.getElementById("alas").value;
+      const t = document.getElementById("tinggi").value;
+      document.getElementById("hasilSG").textContent = 0.5 * a * t;
+    }
+  </script>
+
+</body>
+</html>
